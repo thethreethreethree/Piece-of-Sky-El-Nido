@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piece of Sky El Nido — Rooftop Bar & Restaurant</title>
+  <meta name="description" content="Piece of Sky El Nido — Award-winning rooftop bar and restaurant on the 6th floor of H Hotel. Panoramic views of Bacuit Bay, Filipino-inspired cuisine, and handcrafted cocktails." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0A1628;
+      --gold:   #C9A84C;
+      --gold-lt:#E8C96A;
+      --sky:    #4A9EBF;
+      --cream:  #F5F0E8;
+      --warm:   #F0E8D8;
+      --charcoal:#1E2832;
+      --muted:  #8A8A8A;
+      --white:  #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 300; letter-spacing: 0.04em; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5%;
+      transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(10,22,40,0.92);
+      backdrop-filter: blur(12px);
+      padding: 0.9rem 5%;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.8;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-reserve {
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      border: 1px solid var(--gold); color: var(--gold);
+      padding: 0.55rem 1.4rem; border-radius: 2px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-reserve:hover { background: var(--gold); color: var(--navy); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-hamburger span { width: 24px; height: 1px; background: var(--cream); transition: 0.3s; }
+
+    /* ── Hero ── */
+    #hero {
+      position: relative; height: 100vh; min-height: 600px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    #hero-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.45;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(10,22,40,0.3) 0%, rgba(10,22,40,0.5) 60%, rgba(10,22,40,0.95) 100%);
+    }
+    .hero-content {
+      position: relative; text-align: center; padding: 0 1.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.9;
+    }
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--cream);
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      font-weight: 300; letter-spacing: 0.06em;
+      color: var(--cream); opacity: 0.75; max-width: 460px; line-height: 1.7;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      background: var(--gold); color: var(--navy);
+      padding: 0.9rem 2.4rem; border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+    .btn-ghost {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      border: 1px solid rgba(245,240,232,0.4); color: var(--cream);
+      padding: 0.9rem 2.4rem; border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--cream); }
+    .hero-badge {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.85;
+    }
+    .hero-badge svg { width: 18px; height: 18px; }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--cream); opacity: 0.45;
+    }
+    .hero-scroll::after {
+      content: ''; width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollLine { 0%,100%{opacity:0;transform:scaleY(0.3) translateY(-10px)}50%{opacity:1;transform:scaleY(1) translateY(0)} }
+
+    /* ── Section Basics ── */
+    section { padding: 7rem 5%; }
+    .section-eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--cream); margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .divider {
+      width: 60px; height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin-bottom: 2rem;
+    }
+    .section-body {
+      font-size: 0.95rem; line-height: 1.85; font-weight: 300;
+      color: var(--cream); opacity: 0.75; max-width: 540px;
+    }
+
+    /* ── Awards Strip ── */
+    #awards {
+      padding: 2rem 5%; background: rgba(201,168,76,0.06);
+      border-top: 1px solid rgba(201,168,76,0.12);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      display: flex; align-items: center; justify-content: center;
+      gap: 3rem; flex-wrap: wrap;
+    }
+    .award-item { display: flex; align-items: center; gap: 0.8rem; }
+    .award-icon { font-size: 1.6rem; }
+    .award-text { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); line-height: 1.5; }
+    .award-text strong { display: block; font-size: 0.85rem; }
+
+    /* ── About ── */
+    #about { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .about-images { position: relative; }
+    .about-img-main {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover;
+      border-radius: 2px;
+    }
+    .about-img-float {
+      position: absolute; bottom: -2rem; right: -2rem;
+      width: 55%; aspect-ratio: 1/1; object-fit: cover;
+      border: 4px solid var(--navy); border-radius: 2px;
+    }
+    .about-stat { margin-top: 3rem; display: flex; gap: 2.5rem; }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); opacity: 0.6; margin-top: 0.3rem; }
+
+    /* ── Video Reel ── */
+    #reel {
+      padding: 0; height: 70vh; min-height: 400px;
+      position: relative; overflow: hidden;
+    }
+    #reel video { width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
+    .reel-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,22,40,0.7), rgba(74,158,191,0.2));
+      display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1.5rem; text-align: center;
+    }
+    .reel-title { font-size: clamp(2rem, 5vw, 4rem); color: var(--cream); }
+    .play-btn {
+      width: 70px; height: 70px; border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.5);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color 0.2s, transform 0.2s;
+    }
+    .play-btn:hover { border-color: var(--gold); transform: scale(1.06); }
+    .play-btn svg { width: 22px; margin-left: 4px; }
+
+    /* ── Menu Highlights ── */
+    #menu { text-align: center; }
+    #menu .section-eyebrow, #menu .section-title { text-align: center; }
+    #menu .divider { margin: 0 auto 2rem; }
+    .menu-tabs { display: flex; justify-content: center; gap: 0; margin-bottom: 3.5rem; border-bottom: 1px solid rgba(201,168,76,0.2); }
+    .menu-tab {
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.8rem 2rem; cursor: pointer; color: var(--cream); opacity: 0.5;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: opacity 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .menu-tab.active { opacity: 1; color: var(--gold); border-bottom-color: var(--gold); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5px; }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5px; }
+    .menu-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 2.2rem; text-align: left;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .menu-card:hover { background: rgba(201,168,76,0.06); border-color: rgba(201,168,76,0.25); }
+    .menu-card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--cream); margin-bottom: 0.5rem; }
+    .menu-card-desc { font-size: 0.82rem; color: var(--cream); opacity: 0.55; line-height: 1.7; margin-bottom: 1.2rem; }
+    .menu-card-price { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold); }
+
+    /* ── Gallery ── */
+    #gallery { padding-bottom: 0; }
+    .gallery-header { margin-bottom: 3rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 4px;
+    }
+    .gallery-item { overflow: hidden; cursor: pointer; position: relative; }
+    .gallery-item img, .gallery-item video {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease, opacity 0.3s;
+    }
+    .gallery-item:hover img, .gallery-item:hover video { transform: scale(1.04); }
+    .gallery-item.wide { grid-column: span 2; }
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item { aspect-ratio: 1/1; }
+    .gallery-item.tall { aspect-ratio: auto; }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: rgba(10,22,40,0); transition: background 0.3s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gallery-item:hover .gallery-overlay { background: rgba(10,22,40,0.35); }
+    .gallery-ig-tag {
+      position: absolute; bottom: 0.8rem; left: 0.8rem;
+      font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+      background: rgba(10,22,40,0.7); color: var(--gold);
+      padding: 0.3rem 0.6rem; border-radius: 1px;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-ig-tag { opacity: 1; }
+
+    /* ── Experience ── */
+    #experience {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+    }
+    .experience-list { list-style: none; margin-top: 2rem; }
+    .experience-list li {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.4rem 0; border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .exp-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border: 1px solid rgba(201,168,76,0.3); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .exp-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; margin-bottom: 0.3rem; color: var(--cream); }
+    .exp-desc { font-size: 0.82rem; color: var(--cream); opacity: 0.55; line-height: 1.6; }
+    .experience-visual { position: relative; }
+    .experience-video-wrap { width: 100%; aspect-ratio: 9/16; max-height: 560px; overflow: hidden; border-radius: 2px; }
+    .experience-video-wrap video { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── Reviews ── */
+    #reviews { text-align: center; background: rgba(255,255,255,0.02); }
+    #reviews .section-title, #reviews .section-eyebrow { text-align: center; }
+    #reviews .divider { margin: 0 auto 2rem; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .review-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.1);
+      padding: 2rem; text-align: left; border-radius: 2px;
+      transition: border-color 0.2s;
+    }
+    .review-card:hover { border-color: rgba(201,168,76,0.3); }
+    .stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .review-text { font-size: 0.88rem; line-height: 1.8; color: var(--cream); opacity: 0.75; font-style: italic; margin-bottom: 1.4rem; }
+    .review-author { display: flex; align-items: center; gap: 0.8rem; }
+    .review-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(201,168,76,0.15); display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold);
+      flex-shrink: 0;
+    }
+    .review-name { font-size: 0.82rem; font-weight: 500; color: var(--cream); }
+    .review-meta { font-size: 0.72rem; color: var(--gold); opacity: 0.75; }
+    .review-source { font-size: 0.65rem; opacity: 0.5; }
+    .review-overall {
+      margin-top: 3.5rem; display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+    }
+    .score-item { text-align: center; }
+    .score-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; color: var(--gold); line-height: 1; }
+    .score-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); opacity: 0.55; margin-top: 0.4rem; }
+
+    /* ── Hours & Info ── */
+    #info { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .info-block { margin-bottom: 2.5rem; }
+    .info-block h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold); margin-bottom: 1rem; }
+    .info-row { display: flex; justify-content: space-between; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.85rem; color: var(--cream); opacity: 0.75; }
+    .info-row .day { font-weight: 400; }
+    .info-row .time { opacity: 0.7; }
+    .info-contact a { display: flex; align-items: center; gap: 0.7rem; font-size: 0.88rem; color: var(--cream); opacity: 0.75; padding: 0.6rem 0; transition: opacity 0.2s, color 0.2s; }
+    .info-contact a:hover { opacity: 1; color: var(--gold); }
+
+    /* ── Map ── */
+    #map-section { padding: 0; }
+    .map-container { position: relative; }
+    .map-iframe-wrap {
+      width: 100%; height: 450px;
+      filter: grayscale(60%) invert(5%) contrast(1.1);
+    }
+    .map-iframe-wrap iframe { width: 100%; height: 100%; border: none; }
+    .map-card {
+      position: absolute; top: 50%; right: 8%;
+      transform: translateY(-50%);
+      background: rgba(10,22,40,0.95); backdrop-filter: blur(10px);
+      border: 1px solid rgba(201,168,76,0.2); padding: 2rem;
+      max-width: 300px; border-radius: 2px;
+    }
+    .map-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--gold); margin-bottom: 0.8rem; }
+    .map-card p { font-size: 0.82rem; color: var(--cream); opacity: 0.7; line-height: 1.7; margin-bottom: 1.2rem; }
+    .map-card a {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); border-bottom: 1px solid rgba(201,168,76,0.4);
+      padding-bottom: 2px; transition: border-color 0.2s;
+    }
+    .map-card a:hover { border-color: var(--gold); }
+
+    /* ── Reserve ── */
+    #reserve {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(74,158,191,0.06));
+      border-top: 1px solid rgba(201,168,76,0.12);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+    #reserve .section-title, #reserve .section-eyebrow { text-align: center; }
+    #reserve .divider { margin: 0 auto 2rem; }
+    #reserve .section-body { margin: 0 auto; text-align: center; }
+    .reserve-form {
+      max-width: 560px; margin: 3rem auto 0;
+      display: grid; gap: 1rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-field {
+      display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    .form-field label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); opacity: 0.8; }
+    .form-field input, .form-field select, .form-field textarea {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.2);
+      color: var(--cream); padding: 0.8rem 1rem; font-size: 0.88rem;
+      font-family: 'Inter', sans-serif; border-radius: 2px; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--gold); }
+    .form-field select option { background: var(--navy); }
+    .form-field textarea { resize: vertical; min-height: 90px; }
+    .form-submit {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      background: var(--gold); color: var(--navy); border: none;
+      padding: 1rem 3rem; cursor: pointer; border-radius: 2px;
+      font-family: 'Inter', sans-serif; font-weight: 500;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .form-submit:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+    /* ── Footer ── */
+    footer {
+      background: rgba(0,0,0,0.4); padding: 4rem 5% 2rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand .nav-logo { font-size: 1.6rem; margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.82rem; line-height: 1.8; color: var(--cream); opacity: 0.5; max-width: 240px; margin-bottom: 1.5rem; }
+    .footer-social { display: flex; gap: 0.8rem; }
+    .footer-social a {
+      width: 36px; height: 36px; border: 1px solid rgba(201,168,76,0.25); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cream); opacity: 0.6; transition: opacity 0.2s, border-color 0.2s;
+    }
+    .footer-social a:hover { opacity: 1; border-color: var(--gold); }
+    .footer-col h4 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold); margin-bottom: 1.2rem; letter-spacing: 0.06em; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-col ul a { font-size: 0.82rem; color: var(--cream); opacity: 0.5; transition: opacity 0.2s; }
+    .footer-col ul a:hover { opacity: 1; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+      font-size: 0.72rem; color: var(--cream); opacity: 0.3;
+    }
+    .tripadvisor-badge {
+      display: flex; align-items: center; gap: 0.5rem; color: var(--gold); opacity: 0.7;
+      font-size: 0.72rem; letter-spacing: 0.1em;
+    }
+
+    /* ── Floating Buttons ── */
+    .floating-btns {
+      position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 200;
+      display: flex; flex-direction: column; gap: 0.8rem;
+    }
+    .fab {
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .fab:hover { transform: scale(1.1); box-shadow: 0 6px 22px rgba(0,0,0,0.5); }
+    .fab-ig {
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+    .fab-wa { background: #25D366; }
+    .fab svg { width: 24px; height: 24px; fill: #fff; }
+    .fab-tooltip {
+      position: absolute; right: 62px;
+      background: rgba(10,22,40,0.92); backdrop-filter: blur(8px);
+      color: var(--cream); font-size: 0.72rem; letter-spacing: 0.08em;
+      padding: 0.4rem 0.8rem; border-radius: 3px; white-space: nowrap;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .fab:hover .fab-tooltip { opacity: 1; }
+    .fab { position: relative; }
+
+    /* ── Lightbox ── */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(10,22,40,0.95);
+      display: none; align-items: center; justify-content: center;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img, #lightbox video { max-width: 90vw; max-height: 90vh; border-radius: 2px; }
+    #lightbox-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      font-size: 1.5rem; cursor: pointer; color: var(--cream); opacity: 0.6;
+      transition: opacity 0.2s; background: none; border: none;
+    }
+    #lightbox-close:hover { opacity: 1; }
+
+    /* ── Animations ── */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Mobile ── */
+    @media (max-width: 900px) {
+      #about { grid-template-columns: 1fr; gap: 3rem; }
+      #experience { grid-template-columns: 1fr; gap: 3rem; }
+      .experience-video-wrap { max-height: 360px; }
+      #info { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.wide { grid-column: span 1; }
+      .map-card { position: static; transform: none; max-width: 100%; margin: 1.5rem; }
+      #awards { gap: 1.5rem; }
+      .nav-links, .nav-reserve { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 5rem 6%; }
+      .hero-title { font-size: 2.6rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .review-overall { gap: 2rem; }
+      .about-img-float { display: none; }
+    }
+
+    /* ── Mobile Nav Drawer ── */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 99;
+      background: rgba(10,22,40,0.98); backdrop-filter: blur(12px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+      transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300;
+      letter-spacing: 0.06em; color: var(--cream); transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu-close {
+      position: absolute; top: 1.5rem; right: 5%;
+      background: none; border: none; color: var(--cream); font-size: 1.8rem;
+      cursor: pointer; opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Piece of <span>Sky</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#info">Visit</a></li>
+  </ul>
+  <a href="#reserve" class="nav-reserve">Reserve a Table</a>
+  <button class="nav-hamburger" id="menuToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">✕</button>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#menu" class="mobile-link">Menu</a>
+  <a href="#gallery" class="mobile-link">Gallery</a>
+  <a href="#reviews" class="mobile-link">Reviews</a>
+  <a href="#info" class="mobile-link">Visit</a>
+  <a href="#reserve" class="mobile-link" style="color:var(--gold)">Reserve</a>
+</div>
+
+<!-- ── Hero ── -->
+<section id="hero">
+  <video id="hero-video" autoplay muted loop playsinline>
+    <source src="assets/AQPgOKYBhH8S2vOeJKiRdQAnp1mCVNZhZz0lzhnb9TIsaVQY0emsCxy_XDOFhX1C3O0dcFPUCw7wX0nM-UYPxL9P9YmqiVk2.mp4" type="video/mp4" />
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">El Nido, Palawan · 6th Floor, H Hotel</p>
+    <h1 class="hero-title">Piece of <em>Sky</em></h1>
+    <p class="hero-sub">Where Bacuit Bay meets the horizon — a rooftop escape above the beauty of El Nido.</p>
+    <div class="hero-ctas">
+      <a href="#reserve" class="btn-primary">Reserve a Table</a>
+      <a href="#menu" class="btn-ghost">Explore the Menu</a>
+    </div>
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+      </svg>
+      TripAdvisor 2025 Travelers' Choice · Best Rooftop in El Nido
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ── Awards Strip ── -->
+<div id="awards">
+  <div class="award-item fade-up">
+    <span class="award-icon">🏆</span>
+    <div class="award-text"><strong>TripAdvisor 2025</strong>Travelers' Choice</div>
+  </div>
+  <div class="award-item fade-up">
+    <span class="award-icon">🌅</span>
+    <div class="award-text"><strong>Best Sunset View</strong>Bacuit Bay, El Nido</div>
+  </div>
+  <div class="award-item fade-up">
+    <span class="award-icon">🍽️</span>
+    <div class="award-text"><strong>Award-Winning</strong>Filipino Cuisine</div>
+  </div>
+  <div class="award-item fade-up">
+    <span class="award-icon">🎷</span>
+    <div class="award-text"><strong>Live Entertainment</strong>Nightly Performances</div>
+  </div>
+</div>
+
+<!-- ── About ── -->
+<section id="about">
+  <div class="about-images fade-up">
+    <img class="about-img-main" src="assets/652053332_17971054022861540_9175194685964690542_n..jpg" alt="Piece of Sky rooftop terrace overlooking Bacuit Bay" />
+    <img class="about-img-float" src="assets/640925882_17951908818098186_1156501960104801787_n..jpg" alt="Signature cocktail at Piece of Sky" />
+  </div>
+  <div class="fade-up">
+    <p class="section-eyebrow">Our Story</p>
+    <h2 class="section-title">Above the Bay,<br />Beyond <em>Ordinary</em></h2>
+    <div class="divider"></div>
+    <p class="section-body">
+      Perched on the sixth floor of H Hotel along Real Street, Piece of Sky is El Nido's most celebrated rooftop destination. A 360-degree canvas of limestone karsts, turquoise waters, and infinite sky awaits every guest who steps through our doors.
+    </p>
+    <br />
+    <p class="section-body">
+      We celebrate the flavors of the Philippines — reimagined with a contemporary soul. From our sizzling sisig to our handcrafted mango daiquiris, every dish and drink tells a story of our islands, our people, and our passion.
+    </p>
+    <div class="about-stat">
+      <div>
+        <div class="stat-num">6F</div>
+        <div class="stat-label">Rooftop Height</div>
+      </div>
+      <div>
+        <div class="stat-num">360°</div>
+        <div class="stat-label">Panoramic Views</div>
+      </div>
+      <div>
+        <div class="stat-num">★ 4.9</div>
+        <div class="stat-label">Guest Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Video Reel ── -->
+<div id="reel">
+  <video autoplay muted loop playsinline>
+    <source src="assets/AQOqStJj3AG_QD5aDhVsHDvpB-QjfcRDX9ZKeW_nfLLGPgbBlkvmyiXLERSGGKPX7sUTUucmTeliCsGNrDAUFbshXijpSwm_.mp4" type="video/mp4" />
+  </video>
+  <div class="reel-overlay">
+    <p class="section-eyebrow" style="letter-spacing:0.4em">The Experience</p>
+    <h2 class="reel-title">Sunsets. Cocktails.<br /><em>Memories.</em></h2>
+  </div>
+</div>
+
+<!-- ── Menu ── -->
+<section id="menu">
+  <p class="section-eyebrow fade-up">Culinary Journey</p>
+  <h2 class="section-title fade-up">Flavors of the <em>Islands</em></h2>
+  <div class="divider fade-up" style="margin: 0 auto 0.5rem;"></div>
+  <p class="section-body fade-up" style="margin: 0 auto 3rem; text-align:center;">Modern Filipino cuisine crafted with locally sourced, fresh ingredients. Each plate is a tribute to Palawan's rich culinary heritage.</p>
+
+  <div class="menu-tabs">
+    <button class="menu-tab active" data-tab="food">Food</button>
+    <button class="menu-tab" data-tab="drinks">Cocktails</button>
+    <button class="menu-tab" data-tab="share">Sharing</button>
+  </div>
+
+  <div class="menu-panel active" id="tab-food">
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Sizzling Sisig</div>
+      <div class="menu-card-desc">Crispy pork jowl with calamansi, chili, and egg — served on a scorching cast iron skillet.</div>
+      <div class="menu-card-price">₱ 380</div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Crispy Pork Binagoongan</div>
+      <div class="menu-card-desc">Twice-cooked pork belly with fermented shrimp paste, green mango, and heirloom tomatoes.</div>
+      <div class="menu-card-price">₱ 420</div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Blue Marlin Belly</div>
+      <div class="menu-card-desc">Locally caught blue marlin grilled with native spices, served with coconut-ginger broth.</div>
+      <div class="menu-card-price">₱ 520</div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Kare-Kare Reimagined</div>
+      <div class="menu-card-desc">Braised oxtail in a velvety peanut sauce with heirloom vegetables and bagoong vinaigrette.</div>
+      <div class="menu-card-price">₱ 480</div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Palawan Seafood Paella</div>
+      <div class="menu-card-desc">Saffron-infused rice with Palawan tiger prawns, local clams, and chorizo de Bilbao.</div>
+      <div class="menu-card-price">₱ 680</div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Sky Burger</div>
+      <div class="menu-card-desc">Wagyu beef patty with caramelized onion, aged cheddar, and truffle aioli on a brioche bun.</div>
+      <div class="menu-card-price">₱ 450</div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="tab-drinks">
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Mango Daiquiri</div>
+      <div class="menu-card-desc">House-infused white rum, fresh Palawan mango, lime, and a hint of chili salt rim.</div>
+      <div class="menu-card-price">₱ 280</div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Passion Chili Mule</div>
+      <div class="menu-card-desc">Vodka, passion fruit, ginger beer, and bird's eye chili — a tropical kick in a copper mug.</div>
+      <div class="menu-card-price">₱ 295</div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Bacuit Negroni</div>
+      <div class="menu-card-desc">Gin stirred with Campari and sweet vermouth, garnished with a dehydrated calamansi wheel.</div>
+      <div class="menu-card-price">₱ 320</div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Sunset Spritz</div>
+      <div class="menu-card-desc">Aperol, prosecco, and elderflower tonic — the perfect companion for golden hour.</div>
+      <div class="menu-card-price">₱ 310</div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Ube Espresso Martini</div>
+      <div class="menu-card-desc">Vodka, cold brew, ube liqueur, and a velvety espresso foam crown.</div>
+      <div class="menu-card-price">₱ 340</div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Coconut Water Mojito</div>
+      <div class="menu-card-desc">Fresh coconut water, white rum, muddled mint, lime, and brown sugar — island simplicity.</div>
+      <div class="menu-card-price">₱ 265</div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="tab-share">
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Sky Charcuterie Board</div>
+      <div class="menu-card-desc">Artisan cheeses, cured meats, pickles, and house-made calamansi jam with crostini.</div>
+      <div class="menu-card-price">₱ 650</div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Prawn Tempura Platter</div>
+      <div class="menu-card-desc">Palawan tiger prawns in light tempura batter, served with yuzu dipping sauce.</div>
+      <div class="menu-card-price">₱ 520</div>
+    </div>
+    <div class="menu-card fade-up">
+      <div class="menu-card-name">Nachos Pilipino</div>
+      <div class="menu-card-desc">Crispy plantain chips with pulled adobo chicken, queso de bola cream, and pico de gallo.</div>
+      <div class="menu-card-price">₱ 390</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Gallery ── -->
+<section id="gallery">
+  <div class="gallery-header fade-up">
+    <p class="section-eyebrow">Life at the Top</p>
+    <h2 class="section-title">The View. The Vibe.<br /><em>The Moments.</em></h2>
+    <div class="divider"></div>
+    <a href="https://www.instagram.com/pieceofskyelnido/" target="_blank" rel="noopener" style="font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:0.5rem;opacity:0.8;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.8">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @pieceofskyelnido
+    </a>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item wide tall" onclick="openLightbox(this)">
+      <img src="assets/652053332_17971054022861540_9175194685964690542_n..jpg" alt="Rooftop terrace with ocean view" loading="lazy" />
+      <div class="gallery-overlay"></div>
+      <span class="gallery-ig-tag">@pieceofskyelnido</span>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="assets/640925882_17951908818098186_1156501960104801787_n..jpg" alt="Signature cocktail" loading="lazy" />
+      <div class="gallery-overlay"></div>
+      <span class="gallery-ig-tag">@pieceofskyelnido</span>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="assets/655920776_18060921875394976_2196145885045322640_n..jpg" alt="Live DJ night" loading="lazy" />
+      <div class="gallery-overlay"></div>
+      <span class="gallery-ig-tag">@pieceofskyelnido</span>
+    </div>
+    <div class="gallery-item" onclick="openLightboxVideo('assets/AQNc7Xig4ik0DFpXtBUObgZHhDd72wCrb2KWr3iS-3nDKT_8wotZgpN4VI-aHw94Fc1qacEo3aeRe9xfGGZqYHwN9WcNmNEC.mp4')">
+      <video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover">
+        <source src="assets/AQNc7Xig4ik0DFpXtBUObgZHhDd72wCrb2KWr3iS-3nDKT_8wotZgpN4VI-aHw94Fc1qacEo3aeRe9xfGGZqYHwN9WcNmNEC.mp4" type="video/mp4" />
+      </video>
+      <div class="gallery-overlay"></div>
+      <span class="gallery-ig-tag">🎬 Video</span>
+    </div>
+    <div class="gallery-item" onclick="openLightboxVideo('assets/AQO20vrg6EcURX42wCnpBm8MIt5fJYQpJSGwIdbtyLUB4Yger_UogvVmRzjrHLbTSVacn1B3gqi_GJXfT5KQOsuBeO9Mp1s4.mp4')">
+      <video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover">
+        <source src="assets/AQO20vrg6EcURX42wCnpBm8MIt5fJYQpJSGwIdbtyLUB4Yger_UogvVmRzjrHLbTSVacn1B3gqi_GJXfT5KQOsuBeO9Mp1s4.mp4" type="video/mp4" />
+      </video>
+      <div class="gallery-overlay"></div>
+      <span class="gallery-ig-tag">🎬 Video</span>
+    </div>
+    <div class="gallery-item" onclick="openLightboxVideo('assets/AQOqwaI4E1Fhs1q4jSckmJRcnolQs-MKxlWrKpSSIqEPolSgRqF3WEyDaJz4z5AcoLkPEoJDZ4Zi8JxuDkfEoxbUnMZfg4cX.mp4')">
+      <video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover">
+        <source src="assets/AQOqwaI4E1Fhs1q4jSckmJRcnolQs-MKxlWrKpSSIqEPolSgRqF3WEyDaJz4z5AcoLkPEoJDZ4Zi8JxuDkfEoxbUnMZfg4cX.mp4" type="video/mp4" />
+      </video>
+      <div class="gallery-overlay"></div>
+      <span class="gallery-ig-tag">🎬 Video</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Experience ── -->
+<section id="experience">
+  <div class="fade-up">
+    <p class="section-eyebrow">Why Guests Love Us</p>
+    <h2 class="section-title">An Evening<br /><em>Unforgettable</em></h2>
+    <div class="divider"></div>
+    <ul class="experience-list">
+      <li>
+        <div class="exp-icon">🌅</div>
+        <div>
+          <div class="exp-title">360° Panoramic Sunset Views</div>
+          <div class="exp-desc">Watch the sky turn gold over Bacuit Bay from our open-air rooftop terrace — El Nido's finest vantage point.</div>
+        </div>
+      </li>
+      <li>
+        <div class="exp-icon">🎷</div>
+        <div>
+          <div class="exp-title">Live Music & Entertainment</div>
+          <div class="exp-desc">From live saxophone serenades to DJ nights, our entertainment program sets the perfect mood every evening.</div>
+        </div>
+      </li>
+      <li>
+        <div class="exp-icon">🍹</div>
+        <div>
+          <div class="exp-title">Expert Mixology</div>
+          <div class="exp-desc">Our bartenders craft tropical cocktails using fresh, local ingredients — each sip is a journey through Philippine flavors.</div>
+        </div>
+      </li>
+      <li>
+        <div class="exp-icon">💍</div>
+        <div>
+          <div class="exp-title">Special Occasion Specialists</div>
+          <div class="exp-desc">Birthdays, proposals, anniversaries — our team creates personalized moments that guests remember forever.</div>
+        </div>
+      </li>
+      <li>
+        <div class="exp-icon">🤝</div>
+        <div>
+          <div class="exp-title">Award-Winning Hospitality</div>
+          <div class="exp-desc">Under the leadership of Manager John Deo Dairo, our team delivers service that consistently earns five-star praise.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="experience-visual fade-up">
+    <div class="experience-video-wrap">
+      <video autoplay muted loop playsinline>
+        <source src="assets/AQOvjM5WwDGXgt63j_WWRcUnjHbYcrMYJaCJP4QR-Xq_DOOzLLUZ9SitFhoiIZI06OnXZeG9crI5PqnL7gfkUTwWEl93IunT.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ── Reviews ── -->
+<section id="reviews">
+  <p class="section-eyebrow fade-up">Guest Voices</p>
+  <h2 class="section-title fade-up">What Our Guests <em>Say</em></h2>
+  <div class="divider fade-up" style="margin:0 auto 0.5rem;"></div>
+
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Absolutely breathtaking — the sunset from the rooftop was unlike anything I've ever seen. The cocktails were perfectly crafted and the staff made us feel like royalty. This is El Nido's crown jewel."</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Sarah M.</div>
+          <div class="review-meta">Sydney, Australia</div>
+          <div class="review-source">TripAdvisor ✓ Verified</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"We celebrated our anniversary here and it was perfect in every way. The Sizzling Sisig was incredible and the Mango Daiquiri is the best cocktail I've had in Southeast Asia. Chard was an amazing server!"</p>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div>
+          <div class="review-name">Marco & Lisa R.</div>
+          <div class="review-meta">Milan, Italy</div>
+          <div class="review-source">Google ✓ Verified</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The rooftop atmosphere is stunning — warm lighting, live sax music, and a sky full of stars. Manager John made sure every detail was perfect. Don't leave El Nido without dining here."</p>
+      <div class="review-author">
+        <div class="review-avatar">J</div>
+        <div>
+          <div class="review-name">James T.</div>
+          <div class="review-meta">London, UK</div>
+          <div class="review-source">TripAdvisor ✓ Verified</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Piece of Sky is a must-visit! The Blue Marlin was fresh and perfectly seasoned. Janus our waiter went above and beyond. We watched the sunset with Passion Chili Mules and it was pure magic."</p>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div>
+          <div class="review-name">Aiko N.</div>
+          <div class="review-meta">Tokyo, Japan</div>
+          <div class="review-source">Google ✓ Verified</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Came for the view, stayed for the food and vibes. The DJ night was electric — proper party atmosphere but still classy. The prices are worth every peso. Easily the best night out in El Nido."</p>
+      <div class="review-author">
+        <div class="review-avatar">K</div>
+        <div>
+          <div class="review-name">Kai W.</div>
+          <div class="review-meta">Berlin, Germany</div>
+          <div class="review-source">TripAdvisor ✓ Verified</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"We got engaged here! John and the team set up the most beautiful surprise for us. The whole experience — the food, the views, the service — was absolutely perfect. 10/10, we will be back!"</p>
+      <div class="review-author">
+        <div class="review-avatar">C</div>
+        <div>
+          <div class="review-name">Chris & Elena V.</div>
+          <div class="review-meta">New York, USA</div>
+          <div class="review-source">Google ✓ Verified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="review-overall fade-up">
+    <div class="score-item">
+      <div class="score-num">4.9</div>
+      <div class="score-label">TripAdvisor Rating</div>
+    </div>
+    <div class="score-item">
+      <div class="score-num">4.8</div>
+      <div class="score-label">Google Rating</div>
+    </div>
+    <div class="score-item">
+      <div class="score-num">500+</div>
+      <div class="score-label">Reviews</div>
+    </div>
+    <div class="score-item">
+      <div class="score-num">#1</div>
+      <div class="score-label">Rooftop in El Nido</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Visit Info ── -->
+<section id="info">
+  <div class="fade-up">
+    <p class="section-eyebrow">Plan Your Visit</p>
+    <h2 class="section-title">Find Us<br /><em>Above</em> El Nido</h2>
+    <div class="divider"></div>
+    <div class="info-block">
+      <h3>Opening Hours</h3>
+      <div class="info-row"><span class="day">Monday – Thursday</span><span class="time">4:00 PM – 12:00 AM</span></div>
+      <div class="info-row"><span class="day">Friday – Saturday</span><span class="time">3:00 PM – 1:00 AM</span></div>
+      <div class="info-row"><span class="day">Sunday</span><span class="time">3:00 PM – 12:00 AM</span></div>
+    </div>
+    <div class="info-block">
+      <h3>How to Get Here</h3>
+      <p class="section-body" style="max-width:100%;font-size:0.85rem;">
+        Located on the 6th floor of H Hotel, Real Street, Barangay Buena Suerte, El Nido, Palawan. Take the hotel elevator up — we'll be waiting at the top.
+      </p>
+      <p class="section-body" style="max-width:100%;font-size:0.85rem;margin-top:0.8rem;">
+        20–30 minutes by car from Lio Airport. Easily reachable on foot or by tricycle from central El Nido town. Limited street parking available nearby.
+      </p>
+    </div>
+    <div class="info-block info-contact">
+      <h3>Get in Touch</h3>
+      <a href="tel:+639171105487">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 5.18a2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        0917 110 5487
+      </a>
+      <a href="https://www.instagram.com/pieceofskyelnido/" target="_blank" rel="noopener">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @pieceofskyelnido
+      </a>
+      <a href="https://wa.me/639171105487" target="_blank" rel="noopener">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+  <div class="fade-up" style="padding-top:2rem;">
+    <img src="assets/655920776_18060921875394976_2196145885045322640_n..jpg" alt="Live entertainment at Piece of Sky" style="width:100%;border-radius:2px;object-fit:cover;aspect-ratio:4/3;" />
+    <p style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);opacity:0.6;margin-top:0.8rem;text-align:center;">Live DJ Nights & Saxophone Sessions</p>
+  </div>
+</section>
+
+<!-- ── Map ── -->
+<div id="map-section">
+  <div class="map-container">
+    <div class="map-iframe-wrap">
+      <iframe
+        title="Piece of Sky El Nido Location"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3894.285849!2d119.4075!3d11.1936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a0c6e31c8b1b1b%3A0x1234567890abcdef!2sPiece%20of%20Sky%20El%20Nido!5e0!3m2!1sen!2sph!4v1"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <div class="map-card">
+      <h3>Visit Us</h3>
+      <p>6F, H Hotel, Real St, Buena Suerte Pob. (Barangay 2), El Nido, 5313 Palawan, Philippines</p>
+      <a href="https://maps.google.com/?q=Piece+of+Sky+El+Nido+H+Hotel+Real+Street+El+Nido+Palawan" target="_blank" rel="noopener">Open in Google Maps →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Reservation ── -->
+<section id="reserve">
+  <p class="section-eyebrow fade-up">Reserve Your Table</p>
+  <h2 class="section-title fade-up">Book a <em>Skyline</em> Experience</h2>
+  <div class="divider fade-up" style="margin:0 auto 1rem;"></div>
+  <p class="section-body fade-up">Secure your spot above El Nido. For special occasions or large groups, contact us directly on WhatsApp for personalized arrangements.</p>
+  <form class="reserve-form fade-up" onsubmit="handleReserve(event)">
+    <div class="form-row">
+      <div class="form-field">
+        <label for="res-name">Full Name</label>
+        <input id="res-name" type="text" placeholder="Your name" required />
+      </div>
+      <div class="form-field">
+        <label for="res-email">Email Address</label>
+        <input id="res-email" type="email" placeholder="your@email.com" required />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label for="res-date">Date</label>
+        <input id="res-date" type="date" required />
+      </div>
+      <div class="form-field">
+        <label for="res-time">Preferred Time</label>
+        <select id="res-time">
+          <option value="">Select time</option>
+          <option>3:00 PM</option>
+          <option>4:00 PM</option>
+          <option>5:00 PM (Sunset)</option>
+          <option>6:00 PM (Sunset)</option>
+          <option>7:00 PM</option>
+          <option>8:00 PM</option>
+          <option>9:00 PM</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label for="res-guests">Number of Guests</label>
+        <select id="res-guests">
+          <option>1–2 Guests</option>
+          <option>3–4 Guests</option>
+          <option>5–6 Guests</option>
+          <option>7+ Guests (Group)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="res-occasion">Special Occasion?</label>
+        <select id="res-occasion">
+          <option value="">None</option>
+          <option>Birthday</option>
+          <option>Anniversary</option>
+          <option>Proposal</option>
+          <option>Corporate Event</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-field">
+      <label for="res-notes">Special Requests</label>
+      <textarea id="res-notes" placeholder="Dietary requirements, preferred seating, or any other requests..."></textarea>
+    </div>
+    <button type="submit" class="form-submit">Request Reservation</button>
+    <p id="form-msg" style="font-size:0.82rem;color:var(--gold);text-align:center;display:none;"></p>
+  </form>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Piece of <span>Sky</span></div>
+      <p>El Nido's premier rooftop bar & restaurant. Panoramic views, Filipino cuisine, and unforgettable sunsets above Bacuit Bay.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/pieceofskyelnido/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://wa.me/639171105487" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Discover</h4>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#experience">Experience</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="#info">Opening Hours</a></li>
+        <li><a href="#map-section">Directions</a></li>
+        <li><a href="#reserve">Reservations</a></li>
+        <li><a href="https://wa.me/639171105487" target="_blank">Private Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+639171105487">0917 110 5487</a></li>
+        <li><a href="https://wa.me/639171105487" target="_blank">WhatsApp</a></li>
+        <li><a href="https://www.instagram.com/pieceofskyelnido/" target="_blank">Instagram</a></li>
+        <li><a href="#map-section">El Nido, Palawan</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Piece of Sky El Nido. All rights reserved.</p>
+    <div class="tripadvisor-badge">
+      🏆 TripAdvisor 2025 Travelers' Choice
+    </div>
+  </div>
+</footer>
+
+<!-- ── Floating Buttons ── -->
+<div class="floating-btns">
+  <a href="https://www.instagram.com/pieceofskyelnido/" target="_blank" rel="noopener" class="fab fab-ig" aria-label="Follow on Instagram">
+    <span class="fab-tooltip">Follow on Instagram</span>
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+  </a>
+  <a href="https://wa.me/639171105487?text=Hi!%20I'd%20like%20to%20make%20a%20reservation%20at%20Piece%20of%20Sky%20El%20Nido." target="_blank" rel="noopener" class="fab fab-wa" aria-label="Chat on WhatsApp">
+    <span class="fab-tooltip">Chat on WhatsApp</span>
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- ── Lightbox ── -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button id="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+  <div id="lightbox-inner"></div>
+</div>
+
+<script>
+  // ── Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const menuClose = document.getElementById('menuClose');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+  menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // ── Menu tabs
+  document.querySelectorAll('.menu-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ── Intersection observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── Lightbox
+  function openLightbox(el) {
+    const img = el.querySelector('img');
+    if (!img) return;
+    document.getElementById('lightbox-inner').innerHTML = `<img src="${img.src}" alt="${img.alt}" />`;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function openLightboxVideo(src) {
+    document.getElementById('lightbox-inner').innerHTML = `<video src="${src}" autoplay controls style="max-width:90vw;max-height:90vh;border-radius:2px;"></video>`;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.getElementById('lightbox-inner').innerHTML = '';
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // ── Reservation form
+  function handleReserve(e) {
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    msg.style.display = 'block';
+    msg.textContent = '✓ Your reservation request has been received! We\'ll confirm via WhatsApp shortly.';
+    e.target.reset();
+    setTimeout(() => { msg.style.display = 'none'; }, 6000);
+  }
+
+  // ── Set min date for reservation
+  const dateInput = document.getElementById('res-date');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  }
+</script>
+</body>
+</html>
